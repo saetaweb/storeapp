@@ -1,0 +1,36 @@
+<!-- <p>product works!</p> -->
+<!-- <div>
+    <img [src]="la_imagen" alt="image">
+    <h3>{{ el_titulo }}</h3>
+    <p>{{ el_precio }}</p>
+
+    <button (click)="sumarPdtoAlCarrito()">Agregar al carrito</button>
+</div> -->
+
+<!-- nueva maquetacion -->
+<div class="group rounded-lg border">
+  <!-- <a [routerLink]="['/product', el_producto.id]"  -->
+  <a [routerLink]="['/product', el_producto.slug]" 
+  class="w-full overflow-hidden rounded-t-lg bg-gray-200">
+    <!-- <img [src]="el_producto.image" [alt]="el_producto.title" class="h-full w-full object-cover object-center group-hover:opacity-75"/> -->
+     <div class="relative h-80">
+        <img 
+            [ngSrc]="el_producto.images[0]" 
+            [fill]="true"
+            loading ="lazy"  
+            [alt]="el_producto.title" 
+            class="h-full w-full object-cover object-center group-hover:opacity-75"/>
+      </div>
+  </a>
+  <div class="flex flex-col space-y-2 p-4">
+    <!-- <h3 class="text-sm text-gray-700">{{ 'hola mundo' | uppercase | reverse }}</h3> -->
+    <h3 class="text-sm text-gray-700">{{ el_producto.category.name | uppercase }}</h3>
+    <h3 class="text-sm text-gray-700">{{ el_producto.title | uppercase }}</h3>
+    <p class="text-lg font-medium text-gray-900">{{ el_producto.price | currency: '$': 'symbol': '1.2-2' }}</p>
+    <p class="text-sm font-medium text-gray-500">{{ el_producto.creationAt | timeAgo }}</p>
+    <button class="text-black bg-gray-200 font-medium rounded-lg text-sm px-5 py-2.5 w-full" 
+    (click)="sumarPdtoAlCarrito()">
+      Agregar al carrito
+    </button>
+  </div>
+</div>

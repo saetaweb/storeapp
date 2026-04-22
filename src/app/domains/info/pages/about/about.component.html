@@ -1,0 +1,36 @@
+    <div>
+        <p><label for="duracion">Duración: </label><input type="number" [value]="duracion()" (change)="cambiarDuracion($event)"/></p>
+        <p><label for="mensaje">Mensaje: </label><input type="text" [value]="mensaje()" (change)="cambiarMensaje($event)"/></p>
+        <hr/>
+        <h1 class="text-lg font-bold">About Component</h1>
+        <p class="text-xs">Esta es la página de información <span appHighlight>acerca de nuestra aplicación.</span></p>
+        <p class="text-xs">En esta sección, puedes encontrar detalles sobre el propósito de la aplicación, 
+            su funcionalidad y cualquier otra información relevante que quieras compartir con los usuarios.</p>
+        <!-- <p><app-counter [duracion]="duracion()" [mensaje]="mensaje()" *ngIf="duracion() > 0"/></p> -->
+        <p>Numero de clientes</p>
+        <p><input [(ngModel)]="duracion" type="range" min="0" max="100"/></p>
+        @if (duracion() > 0) { <app-counter [duracion]="duracion()" [mensaje]="mensaje()" [$mensaje2]="$mensaje2()"/> }
+        
+        <div>
+            <app-wave-audio mi_audioUrl="assets/gatito.mp3"/>
+        </div>
+
+        <p>CON valor inicial: {{ $sgn_obsConValInit() }}</p>
+        <button class="bg-blue-500 text-white px-4 py-2 rounded-md"
+        (click)="emitirConValorInicial()">Emitir con valor inicial</button>
+        <hr>
+        <p>SIN valor inicial: {{ $sgn_obsSinValInit() }}</p>
+        <button class="bg-blue-500 text-white px-4 py-2 rounded-md"
+        (click)="emitirSinValorInicial()">Emitir sin valor inicial</button>
+
+
+
+
+    </div>
+
+
+
+
+
+
+    

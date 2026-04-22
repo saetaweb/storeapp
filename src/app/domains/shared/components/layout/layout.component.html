@@ -1,0 +1,15 @@
+<!-- layout - plantilla general de toda nuestra aplicaccion -->
+<div class="container mx-auto">
+    <app-header/>
+
+    <!-- router-outlet es un componente dinamico de angular 
+     que se encarga de renderizar el componente que corresponde a la ruta que estamos visitando,
+    es decir, el contenido de cada pagina se renderizara en el router-outlet -->
+    <router-outlet/>
+
+
+</div>
+<!-- aqui podriamos colocar un footer, o cualquier otro componente que queramos 
+ que se muestre en todas las paginas de nuestra aplicacion, 
+ y el contenido de cada pagina se renderizara en el router-outlet, 
+ dependiendo de la ruta que estemos visitando. -->

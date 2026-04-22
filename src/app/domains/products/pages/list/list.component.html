@@ -1,0 +1,40 @@
+<div class="flex space-x-4 mt-5">
+    <div class="w-80">
+        <!-- <app-category [la_categoria]="categoria" /> -->
+
+        <!-- ESTOS BOTONES ERAN PARA RXRESOURCE PERO EN NG 17 NO EXISTE AUN!! -->
+        <!-- <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mb-4" 
+        (click)="reloadCategorias()">Recargar Categorias</button>
+        <button class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mb-4" 
+        (click)="resetCategorias()">Limpiar Categorias</button> -->
+
+
+
+        <ul>
+            <li>
+                <a routerLink="/" 
+                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >Todas</a>
+            </li>
+
+            <!-- @for (categoria of categoriasResource.value(); track categoria.id) RX RESOURCE NO EXISTE EN NG 17!!!--> 
+            @for (categoria of categorias(); track categoria.id)
+            {
+                <li>
+                    <!-- aqui le pasamos por GET el id de la categoria. -->
+                     <!-- routerLink="/" [queryParams]="{category_id: categoria.id}" -->
+                    <a routerLink="/category/{{ categoria.slug }}" 
+                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >Categoria: {{categoria.name}}</a>
+                </li>
+            }
+        </ul>
+    </div>
+    <div class="grid grid-cols-4 gap-8ng">
+        @for (producto of productos(); track producto.id) 
+        {
+            <app-product [el_producto]="producto" (sumarACarrito)="aniadirACarrito(producto)" />
+        }
+    </div>
+</div>
+

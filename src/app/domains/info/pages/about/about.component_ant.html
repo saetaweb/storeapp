@@ -1,0 +1,41 @@
+<!-- <p>about works!</p> -->
+<p>
+    <label for="duracion">Duración: </label>
+    <input type="number" [value]="duracion()" (change)="cambiarDuracion($event)"/>
+</p>
+<p>
+    <label for="mensaje">Mensaje: </label>
+    <input type="text" [value]="mensaje()" (change)="cambiarMensaje($event)"/>
+</p>
+<hr/>
+<div class="px-10">
+    <h1 class="text-lg font-bold">About Component</h1>
+    <p class="text-xs">Esta es la página de información <span appHighlight>acerca de nuestra aplicación.</span></p>
+    <p class="text-xs">En esta sección, puedes encontrar detalles sobre el propósito de la aplicación, 
+        su funcionalidad y cualquier otra información relevante que quieras compartir con los usuarios.</p>
+
+    <!-- si no cumple la condición de duracion > 0, 
+    el componente CounterComponent no se renderiza,
+    o si la cumplia, y deja de cumplirla, el componente se destruye, ngOnDestroy() es llamado,
+    y se vuelve a crear si vuelve a cumplirla -->
+    <p><app-counter [duracion]="duracion()" [mensaje]="mensaje()" *ngIf="duracion() > 0"/></p>
+        <div>
+            <!-- si lo pongo [mi_audioUrl] me da error, porque el componente hijo espera un string, 
+            y le estoy pasando una señal,
+            entonces le paso el valor de la señal con esta sintaxis, y funciona correctamente
+             [mi_audioUrl]="mi_audioUrl()"
+             o tambien sin los corchetes, porque el valor de la señal es un string, y se asigna directamente
+             mi_audioUrl="assets/gatito.mp3"
+             pero si quiero usar la sintaxis de corchetes, debo acceder al valor de la señal con los parentesis, 
+             mi_audioUrl()
+             y asi funciona correctamente -->
+             <!-- <app-wave-audio [mi_audioUrl]="mi_audioUrl()"/> -->
+            <app-wave-audio mi_audioUrl="assets/gatito.mp3"/>
+        </div>
+</div>
+
+
+
+
+
+    
